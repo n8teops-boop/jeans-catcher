@@ -2,6 +2,7 @@ from listings import jeans_listings
 from filters import filter_jeans
 
 print("Welcome to Jeans Catcher!")
+print()
 
 while True: 
     try:
@@ -12,7 +13,7 @@ while True:
 
 valid_genders = ["men's", "women's", 'both']
 while True:
-    gender = (input("Pleae select Men's, Women's, or Both? ")).lower().strip()
+    gender = (input("Please select Men's, Women's, or Both? ")).lower().strip()
     if gender not in valid_genders:
         print("Enter a real gender.")
     else:
@@ -39,7 +40,7 @@ while True:
     
 preferred_jeans = []
 while True: 
-    jeans = input("Whats your preferred fit? ").lower().strip()
+    jeans = input("What's your preferred fit? ").lower().strip()
     if jeans == "Done" or jeans == "done":
             break
     preferred_jeans.append(jeans)
@@ -52,7 +53,9 @@ user_preferences = {"budget": budget,
 
 matches = filter_jeans(jeans_listings, user_preferences)
 
-print("Matching Jeans: ")
+print()
+print("========== Matching Jeans ==========")
+print()
 if not matches:
     print("No matching jeans found.")
 
