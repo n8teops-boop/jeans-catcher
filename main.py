@@ -1,5 +1,6 @@
 from listings import jeans_listings
 from filters import filter_jeans
+from constants import VALID_FITS, VALID_GENDERS
 
 print("Welcome to Jeans Catcher!")
 print()
@@ -7,14 +8,15 @@ print()
 while True: 
     try:
         budget = float(input("What's your budget? "))
+        if budget <= 0:
+            print("Budget must be greater than zero.")
+            continue
         break
-    except ValueError: 
-        print("Enter a real number. ")
-
-valid_genders = ["men's", "women's", 'both']
+    except ValueError:
+        print("Enter a real number.")
 while True:
     gender = (input("Please select Men's, Women's, or Both? ")).lower().strip()
-    if gender not in valid_genders:
+    if gender not in VALID_GENDERS:
         print("Enter a real gender.")
     else:
         break
@@ -37,13 +39,16 @@ while True:
     except ValueError:
         print("Enter real waist size number.")
 
-    
+
 preferred_jeans = []
 while True: 
     jeans = input("What's your preferred fit? ").lower().strip()
-    if jeans == "Done" or jeans == "done":
+    if jeans == "done":
             break
-    preferred_jeans.append(jeans)
+    if jeans in VALID_FITS:
+        preferred_jeans.append(jeans)
+    else:
+        print("Enter valid jeans.")
     
 
 user_preferences = {"budget": budget, 
